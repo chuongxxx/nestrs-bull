@@ -1,0 +1,21 @@
+[package]
+name = "nestrs-bull"
+version = "0.1.2"
+edition = "2024"
+description = "Rust port of @nestjs/bull backed by bullmq-rs."
+license = "MIT"
+exclude = ["target/", "target-*/", "*-upstream/", "**/target/", "**/target-*/"]
+readme = "README.md"
+repository = "https://github.com/nestrust/nestrs-bull"
+homepage = "https://github.com/nestrust/nestrs-bull"
+documentation = "https://docs.rs/nestrs-bull"
+
+[lib]
+name = "bull"
+
+[dependencies]
+bullmq-rs = "1.1"
+bull-macros = { path = "../nestrs-bull-macros", package = "nestrs-bull-macros", version = "0.1.0" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
