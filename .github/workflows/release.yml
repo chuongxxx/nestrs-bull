@@ -28,12 +28,18 @@ jobs:
         ports:
           - 6379/tcp
         options: --health-cmd "redis-cli ping" --health-interval 3s --health-timeout 2s --health-retries 20
-    env:
-      NESTRS_BULL_FIXTURE_URL: redis://127.0.0.1:${{ job.services.redis.ports[6379] }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
+      - name: Set the ephemeral Redis fixture endpoint
+        shell: bash
+        env:
+          REDIS_FIXTURE_PORT: ${{ job.services.redis.ports[6379] }}
+        run: |
+          set -euo pipefail
+          [[ "$REDIS_FIXTURE_PORT" =~ ^[0-9]+$ ]]
+          printf 'NESTRS_BULL_FIXTURE_URL=redis://127.0.0.1:%s\n' "$REDIS_FIXTURE_PORT" >> "$GITHUB_ENV"
       - run: cargo test --locked --all-targets
       - run: cargo test --locked --all-features --all-targets
       - run: cargo test --locked --features native-bullmq --test native_bullmq drains_redis_worker -- --ignored
