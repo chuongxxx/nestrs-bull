@@ -60,3 +60,7 @@ pub use utils::{
     BULL_CONFIG_DEFAULT_TOKEN, getQueueOptionsToken, getQueueToken, getSharedConfigToken,
     isAdvancedProcessor, isAdvancedSeparateProcessor, isProcessorCallback, isSeparateProcessor,
 };
+
+/// Native Nest application integration using BullMQ Redis semantics.
+#[cfg(feature = "native-bullmq")]
+pub mod native;
