@@ -11,10 +11,11 @@ See `PORT_MAP.md` for the upstream-to-Rust file map and `DEPENDENCIES.md` for re
 Enable the opt-in feature in applications that need the first-party backend:
 
 ```toml
-nestrs-bull = { version = "0.1.3", features = ["native-bullmq"] }
+nestrs-bull = { version = "0.1.4", features = ["native-bullmq"] }
 ```
 
 The `bull::native` API is separate from the legacy `BullModule` metadata API.
+The native feature requires Nest Core 0.2.4.
 Default consumers do not acquire the first-party backend or Nest Core via
 this crate. Feature-enabled consumers retain the legacy API, so Cargo builds
 both backend families when the feature is enabled.
